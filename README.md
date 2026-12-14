@@ -2,7 +2,17 @@
 
 [Open Attribute Lab](https://marcram.github.io/components/)
 
-Try ten HTML attributes in the browser. Each example includes copyable HTML and desktop and mobile browser support tables.
+Try 16 HTML features in a browser or an Electron renderer. Each example includes copyable HTML and desktop and mobile browser support tables.
+
+[Compare browser and Electron support](BROWSER-SUPPORT.md) · [Explore the six new examples](https://marcram.github.io/components/#details)
+
+## Using the examples in Electron
+
+Examples 11–16 ran in a sandboxed [Electron 45.7.0](https://releases.electronjs.org/release/v45.7.0) renderer (Chromium 156) on macOS using only their HTML and CSS. The checks covered exclusive panels, modal commands, selected option rendering, named slots, hover previews and image changes on resize.
+
+Compare the bundled Chromium version with the Chrome column using [Electron releases](https://releases.electronjs.org/). The Electron column estimates historical availability. Test interactions in your target renderer before removing a fallback.
+
+The demo page adds navigation, copy and reset controls. Copy only the example markup you need. If your app restricts inline scripts or styles, move any handlers and styles into your existing renderer files. Keep your app’s content security policy intact.
 
 ## Open locally
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HTML attributes · Attribute Lab</title>
+<title>HTML features · Attribute Lab</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--paper:#fff;--ink:#121f36;--muted:#54637a;--rule:#dce3ec;--blue:#2454dc;--wash:#edf3ff;--panel:#f6f9fd;--dot:#d4dfee;--green:#148054;--shadow:0 3px 5px #14255308,0 10px 24px #1b39630c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
@@ -197,6 +197,52 @@ input[type=file]{font-size:13px!important;padding:6px!important;text-overflow:el
 section:focus{outline:0}
 #clock{margin:14px auto 0;text-align:center;font-variant-numeric:tabular-nums;background:var(--panel);padding:3px 8px;border-radius:6px}
 #photo{max-height:270px;object-fit:contain}
+.hero .new-link{display:inline-block;margin-top:13px;font-size:14px;font-weight:600;text-decoration:none}
+.hero .new-link:hover,.reading a:hover{text-decoration:underline}
+.nav-link{padding-block:8px}
+.nav-link:nth-of-type(11){margin-top:12px}
+.nav-link:nth-of-type(n+11)::after{content:"";margin-left:auto;width:6px;height:6px;background:var(--blue);border-radius:50%}
+aside .eyebrow{padding-bottom:9px}
+#details details{padding:11px 14px;background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+#details summary{cursor:pointer;font-size:16px}
+#details details[open] summary{color:var(--blue)}
+#details details p{font-size:15px;padding:7px 0 0;color:var(--muted)}
+#details .sample{gap:8px}
+#dialog .sample,#interestfor .sample{justify-items:center}
+#dialog .sample button,#interestfor .sample button{font-weight:600;font-size:15px;border-radius:8px;color:#fff;background:#2454dc;padding:12px 20px}
+#ticket{color:var(--ink);background:var(--paper);width:min(350px,90%);padding:26px;border:0;border-radius:15px}
+#ticket::backdrop{background:#10214177}
+#ticket p{margin:10px 0 23px;color:var(--muted)}
+#station{pointer-events:auto}
+#station p{margin-bottom:0}
+#rail{margin:0}
+#rail option{padding:10px}
+#rail::picker(select){color:var(--ink);background-color:var(--paper);border:1px solid var(--rule);border-radius:8px;margin-top:5px}
+#picture img{display:block;max-height:200px;width:100%;object-fit:contain;border-radius:8px}
+#template [slot]{display:inline-block;max-width:100%;background:transparent;color:white;font-size:1em;font-weight:500;margin:0;padding:0;border:0;border-radius:0}
+#template [role=textbox]{border-bottom:1px dashed #a7ddff}
+#template article{min-width:0;overflow-wrap:anywhere}
+.renderer{border-left:3px solid var(--blue);padding:10px 14px;background:var(--panel);font-size:14px;line-height:1.58;margin-top:16px;border-radius:0 6px 6px 0}
+.renderer strong{color:var(--blue);margin-right:6px}
+.reading{font-size:13px;margin-top:12px;color:var(--muted)}
+.reading a{text-decoration:none}
+.tables{grid-template-columns:3fr 2fr}
+.tables+.tables{margin-top:16px}
+.tables table:first-child :is(th,td):nth-child(2){background:var(--wash);color:var(--blue)}
+table th{overflow-wrap:anywhere}
+.beta{font-size:13px}
+@media(max-width:1150px){.tables{grid-template-columns:1fr}}
+@media(max-width:480px){
+  .tables table:first-child{table-layout:auto}
+  th{font-size:10.5px;padding:8px 2px}
+  td strong{font-size:14px}
+  td time{font-size:12px}
+  .tables table:first-child td{min-width:38px}
+  .hero .new-link{margin-top:9px}
+  .renderer{padding:10px 12px}
+}
+@media(max-width:350px){th{font-size:9.5px}}
+
 
 </style>
 </head>
@@ -226,7 +272,7 @@ document.addEventListener('load',event=>{
     Attribute Lab
    </a>
    <div class="tools">
-    <a class="action" href="https://medium.com/@kaklotarrahul79/10-html-attributes-youve-never-used-that-replace-javascript-e52d3659d83e" target="_blank" rel="noopener">Original article <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="action" href="https://github.com/MarcRam/components/blob/main/BROWSER-SUPPORT.md" target="_blank" rel="noopener">Compare support <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
     <button id="theme" aria-label="Dark mode" title="Toggle dark mode" aria-pressed="false">
      <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>
      <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
@@ -242,13 +288,20 @@ document.addEventListener('load',event=>{
 <option value="enterkeyhint">07  enterkeyhint</option>
 <option value="contenteditable">08  contenteditable</option>
 <option value="capture">09  capture</option>
-<option value="download">10  download</option></select></div>
+<option value="download">10  download</option>
+<option value="details">11  details</option>
+<option value="dialog">12  dialog</option>
+<option value="selectedcontent">13  selectedcontent</option>
+<option value="template">14  template</option>
+<option value="interestfor">15  interestfor</option>
+<option value="picture">16  picture</option></select></div>
  </div>
 </header>
 <div class="wrap">
  <div class="hero row">
-  <div><h1>HTML attributes<span>.</span></h1>
-  <p>Try 10 live examples, copy the HTML, and check browser support.</p></div>
+  <div><h1>HTML features<span>.</span></h1>
+  <p>Try 16 live examples for browsers and Electron.</p>
+  <a class="new-link" href="#details">Explore 6 new examples ↓</a></div>
   <svg class="hero-art" viewBox="0 0 340 190" aria-hidden="true">
    <defs>
     <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.05" fill="#7991c6" opacity=".5"/></pattern>
@@ -281,7 +334,13 @@ document.addEventListener('load',event=>{
 <a class="nav-link" href="#enterkeyhint"><span>07</span>enterkeyhint</a>
 <a class="nav-link" href="#contenteditable"><span>08</span>contenteditable</a>
 <a class="nav-link" href="#capture"><span>09</span>capture</a>
-<a class="nav-link" href="#download"><span>10</span>download</a></nav></aside>
+<a class="nav-link" href="#download"><span>10</span>download</a>
+<a class="nav-link" href="#details"><span>11</span>details</a>
+<a class="nav-link" href="#dialog"><span>12</span>dialog</a>
+<a class="nav-link" href="#selectedcontent"><span>13</span>selectedcontent</a>
+<a class="nav-link" href="#template"><span>14</span>template</a>
+<a class="nav-link" href="#interestfor"><span>15</span>interestfor</a>
+<a class="nav-link" href="#picture"><span>16</span>picture</a></nav></aside>
   <main>
 <section id="popover" aria-labelledby="popover-title" tabindex="-1">
  <div class="section-title"><span class="number">01</span><h2 id="popover-title">popover <span>+</span> popovertarget</h2></div>
@@ -323,10 +382,12 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-popover">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>114</strong><time datetime="2023">2023</time></td><td><strong>114</strong><time datetime="2023">2023</time></td><td><strong>125</strong><time datetime="2024">2024</time></td><td><strong>17</strong><time datetime="2023">2023</time></td><td><strong>100</strong><time datetime="2023">2023</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>114</strong><time datetime="2023">2023</time></td><td><strong>25</strong><time datetime="2023">2023</time></td><td><strong>114</strong><time datetime="2023">2023</time></td><td><strong>125</strong><time datetime="2024">2024</time></td><td><strong>17</strong><time datetime="2023">2023</time></td><td><strong>100</strong><time datetime="2023">2023</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>114</strong><time datetime="2023">2023</time></td><td><strong>125</strong><time datetime="2024">2024</time></td><td><strong>17</strong><time datetime="2023">2023</time></td><td><strong>23.0</strong><time datetime="2023">2023</time></td></tr></table></div>
+
+  <p class="renderer"><strong>Electron</strong> Use a popover for transient UI inside one window. The renderer handles Escape and outside clicks. A popover cannot float above other app windows.</p>
 
  </div>
 </section>
@@ -360,10 +421,12 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-inert">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>112</strong><time datetime="2023">2023</time></td><td><strong>15.5</strong><time datetime="2022">2022</time></td><td><strong>88</strong><time datetime="2022">2022</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>19</strong><time datetime="2022">2022</time></td><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>112</strong><time datetime="2023">2023</time></td><td><strong>15.5</strong><time datetime="2022">2022</time></td><td><strong>88</strong><time datetime="2022">2022</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>112</strong><time datetime="2023">2023</time></td><td><strong>15.5</strong><time datetime="2022">2022</time></td><td><strong>19.0</strong><time datetime="2022">2022</time></td></tr></table></div>
+
+  <p class="renderer"><strong>Electron</strong> Lock an entire panel while a task runs. Restore focus to a useful control when the panel becomes interactive again.</p>
 
  </div>
 </section>
@@ -387,11 +450,13 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-hidden">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>148</strong><time datetime="2026">2026</time></td><td><strong>26.2†</strong><time datetime="2025">2025</time></td><td><strong>88</strong><time datetime="2022">2022</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>19</strong><time datetime="2022">2022</time></td><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>148</strong><time datetime="2026">2026</time></td><td><strong>26.2†</strong><time datetime="2025">2025</time></td><td><strong>88</strong><time datetime="2022">2022</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>148</strong><time datetime="2026">2026</time></td><td><strong>26.2†</strong><time datetime="2025">2025</time></td><td><strong>19.0</strong><time datetime="2022">2022</time></td></tr></table></div>
   <p class="note">† Safari can reveal a match without scrolling to it. Firefox 139–147 also had partial support.</p>
+  <p class="renderer"><strong>Electron</strong> Use the app’s find-in-page command to reveal collapsed matches. Electron apps that omit a Find command can still use the fragment link.</p>
+
  </div>
 </section>
 
@@ -426,11 +491,13 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;/datalist</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-list">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>20</strong><time datetime="2012">2012</time></td><td><strong>12</strong><time datetime="2015">2015</time></td><td><strong>4</strong><time datetime="2011">2011</time></td><td><strong>12.1</strong><time datetime="2019">2019</time></td><td><strong>15</strong><time datetime="2013">2013</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>20</strong><time datetime="2012">2012</time></td><td><strong>≤1.0</strong><time datetime="2016">2016</time></td><td><strong>12</strong><time datetime="2015">2015</time></td><td><strong>4</strong><time datetime="2011">2011</time></td><td><strong>12.1</strong><time datetime="2019">2019</time></td><td><strong>15</strong><time datetime="2013">2013</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>33</strong><time datetime="2014">2014</time></td><td><strong>4</strong><time datetime="2011">2011</time></td><td><strong>12.2</strong><time datetime="2019">2019</time></td><td><strong>2.0</strong><time datetime="2014">2014</time></td></tr></table></div>
   <p class="note">Versions cover suggestions for text inputs. Other input types may differ.</p>
+  <p class="renderer"><strong>Electron</strong> Use suggestions for short local lists such as recent projects. Keep validation separate if users must choose an existing item.</p>
+
  </div>
 </section>
 
@@ -457,14 +524,16 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-lazy">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Image · Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>75</strong><time datetime="2020">2020</time></td><td><strong>15.4</strong><time datetime="2022">2022</time></td><td><strong>64</strong><time datetime="2019">2019</time></td></tr></table><table><caption>Image · Mobile</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Image · Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>7</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>75</strong><time datetime="2020">2020</time></td><td><strong>15.4</strong><time datetime="2022">2022</time></td><td><strong>64</strong><time datetime="2019">2019</time></td></tr></table><table><caption>Image · Mobile</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>15.4</strong><time datetime="2022">2022</time></td><td><strong>12.0</strong><time datetime="2020">2020</time></td></tr></table></div>
-<div class="tables"><table><caption>Iframe · Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>121</strong><time datetime="2023">2023</time></td><td><strong>16.4</strong><time datetime="2023">2023</time></td><td><strong>64</strong><time datetime="2019">2019</time></td></tr></table><table><caption>Iframe · Mobile</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<div class="tables"><table><caption>Iframe · Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>7</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>121</strong><time datetime="2023">2023</time></td><td><strong>16.4</strong><time datetime="2023">2023</time></td><td><strong>64</strong><time datetime="2019">2019</time></td></tr></table><table><caption>Iframe · Mobile</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>121</strong><time datetime="2023">2023</time></td><td><strong>16.4</strong><time datetime="2023">2023</time></td><td><strong>12.0</strong><time datetime="2020">2020</time></td></tr></table></div>
   <p class="note">The image and frame are embedded for offline use. A browser can load either one before it enters view. The times show when each load event fired.</p>
+  <p class="renderer"><strong>Electron</strong> Defer offscreen previews in a long document. Native lazy loading still lets the renderer decide when to start work.</p>
+
  </div>
 </section>
 
@@ -497,11 +566,13 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;/label</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-inputmode">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>66</strong><time datetime="2018">2018</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>95</strong><time datetime="2021">2021</time></td><td><strong>12.1</strong><time datetime="2019">2019</time></td><td><strong>53</strong><time datetime="2018">2018</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>66</strong><time datetime="2018">2018</time></td><td><strong>3</strong><time datetime="2018">2018</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>95</strong><time datetime="2021">2021</time></td><td><strong>12.1</strong><time datetime="2019">2019</time></td><td><strong>53</strong><time datetime="2018">2018</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>66</strong><time datetime="2018">2018</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>12.2</strong><time datetime="2019">2019</time></td><td><strong>9.0</strong><time datetime="2018">2018</time></td></tr></table></div>
   <p class="note">Keyboard layouts depend on your device. Input mode alone does not validate the value.</p>
+  <p class="renderer"><strong>Electron</strong> Numeric inputs can preserve leading zeros in IDs. The keyboard hint is mainly useful on touch devices.</p>
+
  </div>
 </section>
 
@@ -544,11 +615,13 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;/form</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-enterkeyhint">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>94</strong><time datetime="2021">2021</time></td><td><strong>13.1</strong><time datetime="2020">2020</time></td><td><strong>66</strong><time datetime="2020">2020</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>7</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>94</strong><time datetime="2021">2021</time></td><td><strong>13.1</strong><time datetime="2020">2020</time></td><td><strong>66</strong><time datetime="2020">2020</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>94</strong><time datetime="2021">2021</time></td><td><strong>13.4</strong><time datetime="2020">2020</time></td><td><strong>12.0</strong><time datetime="2020">2020</time></td></tr></table></div>
   <p class="note">The attribute hints at the label on a virtual key. The event handlers implement the actions.</p>
+  <p class="renderer"><strong>Electron</strong> Keep explicit Enter handlers for actions. Physical keyboard labels stay the same.</p>
+
  </div>
 </section>
 
@@ -567,10 +640,12 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;div</span> <span class="attr">contenteditable</span>=<span class="value">"plaintext-only"</span> <span class="attr">role</span>=<span class="value">"textbox"</span> <span class="attr">aria-label</span>=<span class="value">"Trip title"</span><span class="tag">&gt;</span>My trip to Japan<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-contenteditable">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>51</strong><time datetime="2016">2016</time></td><td><strong>12</strong><time datetime="2015">2015</time></td><td><strong>136</strong><time datetime="2025">2025</time></td><td><strong>5</strong><time datetime="2010">2010</time></td><td><strong>38</strong><time datetime="2016">2016</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>51</strong><time datetime="2016">2016</time></td><td><strong>1.2</strong><time datetime="2016">2016</time></td><td><strong>12</strong><time datetime="2015">2015</time></td><td><strong>136</strong><time datetime="2025">2025</time></td><td><strong>5</strong><time datetime="2010">2010</time></td><td><strong>38</strong><time datetime="2016">2016</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>51</strong><time datetime="2016">2016</time></td><td><strong>136</strong><time datetime="2025">2025</time></td><td><strong>4.2</strong><time datetime="2010">2010</time></td><td><strong>5.0</strong><time datetime="2016">2016</time></td></tr></table></div>
+
+  <p class="renderer"><strong>Electron</strong> Use a plain-text editor for a quick rename. Validate the final string before saving it.</p>
 
  </div>
 </section>
@@ -602,11 +677,13 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;img</span> <span class="attr">id</span>=<span class="value">"photo"</span> <span class="attr">hidden</span> <span class="attr">alt</span>=<span class="value">"Selected travel photo"</span> <span class="attr">width</span>=<span class="value">"240"</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-capture">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>25</strong><time datetime="2013">2013</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>10</strong><time datetime="2016">2016</time></td><td><strong>1.5</strong><time datetime="2013">2013</time></td></tr></table></div>
   <p class="note">— Desktop browsers offer a file picker. Mobile devices decide whether to open a camera or show a choice.</p>
+  <p class="renderer"><strong>Electron</strong> Expect a file picker on desktop. The capture hint does not provide a webcam stream.</p>
+
  </div>
 </section>
 
@@ -629,16 +706,257 @@ document.addEventListener('load',event=>{
 <span class="tag">&lt;/a</span><span class="tag">&gt;</span></code></pre>
  </div>
  <div class="support" id="support-download">
-  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
-  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
-<tr><td><strong>14</strong><time datetime="2011">2011</time></td><td><strong>18</strong><time datetime="2018">2018</time></td><td><strong>20</strong><time datetime="2013">2013</time></td><td><strong>10.1</strong><time datetime="2017">2017</time></td><td><strong>15</strong><time datetime="2013">2013</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>14</strong><time datetime="2011">2011</time></td><td><strong>≤1.0</strong><time datetime="2016">2016</time></td><td><strong>18</strong><time datetime="2018">2018</time></td><td><strong>20</strong><time datetime="2013">2013</time></td><td><strong>10.1</strong><time datetime="2017">2017</time></td><td><strong>15</strong><time datetime="2013">2013</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
 <tr><td><strong>18</strong><time datetime="2012">2012</time></td><td><strong>20</strong><time datetime="2013">2013</time></td><td><strong>13</strong><time datetime="2019">2019</time></td><td><strong>1.0</strong><time datetime="2013">2013</time></td></tr></table></div>
   <p class="note">For hosted files, use a same-origin URL. Firefox for Android honors custom filenames for data and blob URLs.</p>
+  <p class="renderer"><strong>Electron</strong> Use download for small renderer-generated exports. The main process can manage save locations through the session’s will-download event.</p>
+
+ </div>
+</section>
+
+<section id="details" aria-labelledby="details-title" tabindex="-1">
+ <div class="section-title"><span class="number">11</span><h2 id="details-title">&lt;details&gt; <span>+</span> &lt;summary&gt;</h2></div>
+ <p class="desc">Open a different day. The shared <strong>name</strong> closes the previous panel, so the accordion needs no click handlers or active-panel state.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset details example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><details name="journey" open>
+  <summary>Day 1 · Tokyo</summary>
+  <p>Walk through the lanterns at Sensō-ji.</p>
+</details>
+<details name="journey">
+  <summary>Day 2 · Hakone</summary>
+  <p>Take the ropeway above the volcanic valley.</p>
+</details>
+<details name="journey">
+  <summary>Day 3 · Kyoto</summary>
+  <p>Explore the bamboo grove at sunrise.</p>
+</details></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy details code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;details</span> <span class="attr">name</span>=<span class="value">"journey"</span> <span class="attr">open</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;summary</span><span class="tag">&gt;</span>Day 1 · Tokyo<span class="tag">&lt;/summary</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span><span class="tag">&gt;</span>Walk through the lanterns at Sensō-ji.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/details</span><span class="tag">&gt;</span>
+<span class="tag">&lt;details</span> <span class="attr">name</span>=<span class="value">"journey"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;summary</span><span class="tag">&gt;</span>Day 2 · Hakone<span class="tag">&lt;/summary</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span><span class="tag">&gt;</span>Take the ropeway above the volcanic valley.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/details</span><span class="tag">&gt;</span>
+<span class="tag">&lt;details</span> <span class="attr">name</span>=<span class="value">"journey"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;summary</span><span class="tag">&gt;</span>Day 3 · Kyoto<span class="tag">&lt;/summary</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span><span class="tag">&gt;</span>Explore the bamboo grove at sunrise.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/details</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-details">
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>120</strong><time datetime="2023">2023</time></td><td><strong>28</strong><time datetime="2023">2023</time></td><td><strong>120</strong><time datetime="2023">2023</time></td><td><strong>130</strong><time datetime="2024">2024</time></td><td><strong>17.2</strong><time datetime="2023">2023</time></td><td><strong>106</strong><time datetime="2023">2023</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>120</strong><time datetime="2023">2023</time></td><td><strong>130</strong><time datetime="2024">2024</time></td><td><strong>17.2</strong><time datetime="2023">2023</time></td><td><strong>25.0</strong><time datetime="2024">2024</time></td></tr></table></div>
+  <p class="note">Versions cover exclusive groups. Older browsers may let several panels stay open.</p>
+  <p class="renderer"><strong>Electron</strong> Use named groups for inspector sections and settings panels. The renderer maintains the open panel without a shared state store.</p>
+  <p class="reading"><a href="https://medium.com/illumination/do-you-create-accordions-without-javascript-heres-how-with-just-html-225dc2cc0fd3">Evelyn Taylor on Medium</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details">MDN reference</a></p>
+ </div>
+</section>
+
+<section id="dialog" aria-labelledby="dialog-title" tabindex="-1">
+ <div class="section-title"><span class="number">12</span><h2 id="dialog-title">&lt;dialog&gt; <span>+</span> commandfor</h2></div>
+ <p class="desc">Open the train ticket. Try tabbing outside it, then close it with the button or Esc. The browser handles focus, background interaction and dismissal.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset dialog example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><button commandfor="ticket" command="show-modal">View train ticket</button>
+<dialog id="ticket" closedby="any" aria-labelledby="ticket-title">
+  <h3 id="ticket-title">Tokyo → Kyoto</h3>
+  <p>Hikari 507 · Car 6 · Seat 12A</p>
+  <button commandfor="ticket" command="close">Close ticket</button>
+</dialog></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy dialog code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;button</span> <span class="attr">commandfor</span>=<span class="value">"ticket"</span> <span class="attr">command</span>=<span class="value">"show-modal"</span><span class="tag">&gt;</span>View train ticket<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;dialog</span> <span class="attr">id</span>=<span class="value">"ticket"</span> <span class="attr">closedby</span>=<span class="value">"any"</span> <span class="attr">aria-labelledby</span>=<span class="value">"ticket-title"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h3</span> <span class="attr">id</span>=<span class="value">"ticket-title"</span><span class="tag">&gt;</span>Tokyo → Kyoto<span class="tag">&lt;/h3</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span><span class="tag">&gt;</span>Hikari 507 · Car 6 · Seat 12A<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">commandfor</span>=<span class="value">"ticket"</span> <span class="attr">command</span>=<span class="value">"close"</span><span class="tag">&gt;</span>Close ticket<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/dialog</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-dialog">
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Modal buttons · Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>135</strong><time datetime="2025">2025</time></td><td><strong>36</strong><time datetime="2025">2025</time></td><td><strong>135</strong><time datetime="2025">2025</time></td><td><strong>144</strong><time datetime="2025">2025</time></td><td><strong>26.2</strong><time datetime="2025">2025</time></td><td><strong>120</strong><time datetime="2025">2025</time></td></tr></table><table><caption>Modal buttons · Mobile</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>135</strong><time datetime="2025">2025</time></td><td><strong>144</strong><time datetime="2025">2025</time></td><td><strong>26.2</strong><time datetime="2025">2025</time></td><td><strong>29.0</strong><time datetime="2025">2025</time></td></tr></table></div>
+<div class="tables"><table><caption>Backdrop dismissal · Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>134</strong><time datetime="2025">2025</time></td><td><strong>35</strong><time datetime="2025">2025</time></td><td><strong>134</strong><time datetime="2025">2025</time></td><td><strong>141</strong><time datetime="2025">2025</time></td><td><strong class="beta">27.3 beta</strong>—</td><td><strong>119</strong><time datetime="2025">2025</time></td></tr></table><table><caption>Backdrop dismissal · Mobile</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>134</strong><time datetime="2025">2025</time></td><td><strong>141</strong><time datetime="2025">2025</time></td><td><strong class="beta">27.3 beta</strong>—</td><td><strong>29.0</strong><time datetime="2025">2025</time></td></tr></table></div>
+  <p class="note">The first pair of tables covers the modal buttons. The optional closedby="any" also lets you click the backdrop to dismiss. Safari 27.3 was still in beta in the MDN data, so no stable release year is shown for that option.</p>
+  <p class="renderer"><strong>Electron</strong> Use a modal for confirmation inside a single renderer. It blocks that document only. Use Electron’s dialog API for native file pickers.</p>
+  <p class="reading"><a href="https://medium.com/@tangweikun123/stop-wiring-a-click-listener-just-to-open-a-dialog-use-command-and-commandfor-6c1e2a170e64">Neo Tang on Medium</a> · <a href="https://medium.com/code-your-own-path/what-toggleevent-source-and-dialog-closedby-actually-fix-70d31fde9734">Aleksei Aleinikov on Medium</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog">MDN reference</a></p>
+ </div>
+</section>
+
+<section id="selectedcontent" aria-labelledby="selectedcontent-title" tabindex="-1">
+ <div class="section-title"><span class="number">13</span><h2 id="selectedcontent-title">&lt;selectedcontent&gt;</h2></div>
+ <p class="desc">Choose a rail line. The browser copies the selected option into the button, including its colored symbol. No custom listbox, keyboard navigation code or selection listener is needed.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset selectedcontent example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><style>
+  #rail, #rail::picker(select) { appearance: base-select; }
+  #rail b { font-size: 1.2em; }
+</style>
+<label for="rail">Tokyo train line</label>
+<select id="rail">
+  <button><selectedcontent></selectedcontent></button>
+  <option value="G"><b style="color:#e88600">●</b> Ginza</option>
+  <option value="M"><b style="color:#e52a38">●</b> Marunouchi</option>
+  <option value="T"><b style="color:#009bc3">●</b> Tozai</option>
+</select></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy selectedcontent code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;style</span><span class="tag">&gt;</span>
+  #rail, #rail::picker(select) { appearance: base-select; }
+  #rail b { font-size: 1.2em; }
+<span class="tag">&lt;/style</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="value">"rail"</span><span class="tag">&gt;</span>Tokyo train line<span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">id</span>=<span class="value">"rail"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span><span class="tag">&gt;</span><span class="tag">&lt;selectedcontent</span><span class="tag">&gt;</span><span class="tag">&lt;/selectedcontent</span><span class="tag">&gt;</span><span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"G"</span><span class="tag">&gt;</span><span class="tag">&lt;b</span> <span class="attr">style</span>=<span class="value">"color:#e88600"</span><span class="tag">&gt;</span>●<span class="tag">&lt;/b</span><span class="tag">&gt;</span> Ginza<span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"M"</span><span class="tag">&gt;</span><span class="tag">&lt;b</span> <span class="attr">style</span>=<span class="value">"color:#e52a38"</span><span class="tag">&gt;</span>●<span class="tag">&lt;/b</span><span class="tag">&gt;</span> Marunouchi<span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"T"</span><span class="tag">&gt;</span><span class="tag">&lt;b</span> <span class="attr">style</span>=<span class="value">"color:#009bc3"</span><span class="tag">&gt;</span>●<span class="tag">&lt;/b</span><span class="tag">&gt;</span> Tozai<span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/select</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-selectedcontent">
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>135</strong><time datetime="2025">2025</time></td><td><strong>36</strong><time datetime="2025">2025</time></td><td><strong>135</strong><time datetime="2025">2025</time></td><td aria-label="Unsupported">—</td><td><strong>27</strong><time datetime="2026">2026</time></td><td><strong>120</strong><time datetime="2025">2025</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>135</strong><time datetime="2025">2025</time></td><td aria-label="Unsupported">—</td><td><strong>27</strong><time datetime="2026">2026</time></td><td><strong>29.0</strong><time datetime="2025">2025</time></td></tr></table></div>
+  <p class="note">— The browser uses its standard text dropdown. The table covers both selectedcontent and the base-select appearance.</p>
+  <p class="renderer"><strong>Electron</strong> Keep a standard select for text fallback. The browser mirrors the chosen icon and label even when the selection changes by keyboard.</p>
+  <p class="reading"><a href="https://medium.com/@arnoldgunter/how-the-new-selectedcontent-html-element-changes-selects-forever-1824abf7b418">Arnold Gunter on Medium</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/selectedcontent">MDN reference</a></p>
+ </div>
+</section>
+
+<section id="template" aria-labelledby="template-title" tabindex="-1">
+ <div class="section-title"><span class="number">14</span><h2 id="template-title">&lt;template&gt; <span>+</span> &lt;slot&gt;</h2></div>
+ <p class="desc">Edit the passenger name on the pass. The HTML parser creates a shadow root and places the editable name in its slot. The component keeps its own styles without a setup script.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset template example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><article>
+  <template shadowrootmode="open">
+    <style>
+      :host { display: block; background: #173884; color: white;
+              padding: 1.2em; border-radius: 12px; }
+      strong { color: #a7ddff; letter-spacing: .14em; font-size: .8em; }
+      slot { display: block; margin-top: .5em; font-size: 1.4em; }
+      ::slotted(span) { border-bottom: 1px dashed #a7ddff; }
+    </style>
+    <strong>RAIL PASS · 7 DAYS</strong>
+    <slot name="passenger"></slot>
+  </template>
+  <span slot="passenger" contenteditable="true"
+        aria-label="Passenger name" role="textbox">Alex Morgan</span>
+</article></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy template code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;article</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;template</span> <span class="attr">shadowrootmode</span>=<span class="value">"open"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;style</span><span class="tag">&gt;</span>
+      :host { display: block; background: #173884; color: white;
+              padding: 1.2em; border-radius: 12px; }
+      strong { color: #a7ddff; letter-spacing: .14em; font-size: .8em; }
+      slot { display: block; margin-top: .5em; font-size: 1.4em; }
+      ::slotted(span) { border-bottom: 1px dashed #a7ddff; }
+    <span class="tag">&lt;/style</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;strong</span><span class="tag">&gt;</span>RAIL PASS · 7 DAYS<span class="tag">&lt;/strong</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;slot</span> <span class="attr">name</span>=<span class="value">"passenger"</span><span class="tag">&gt;</span><span class="tag">&lt;/slot</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/template</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">slot</span>=<span class="value">"passenger"</span> <span class="attr">contenteditable</span>=<span class="value">"true"</span>
+        <span class="attr">aria-label</span>=<span class="value">"Passenger name"</span> <span class="attr">role</span>=<span class="value">"textbox"</span><span class="tag">&gt;</span>Alex Morgan<span class="tag">&lt;/span</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/article</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-template">
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>111</strong><time datetime="2023">2023</time></td><td><strong>24</strong><time datetime="2023">2023</time></td><td><strong>111</strong><time datetime="2023">2023</time></td><td><strong>123</strong><time datetime="2024">2024</time></td><td><strong>16.4</strong><time datetime="2023">2023</time></td><td><strong>97</strong><time datetime="2023">2023</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>111</strong><time datetime="2023">2023</time></td><td><strong>123</strong><time datetime="2024">2024</time></td><td><strong>16.4</strong><time datetime="2023">2023</time></td><td><strong>22.0</strong><time datetime="2023">2023</time></td></tr></table></div>
+  <p class="note">Versions cover declarative shadow roots with named slots. Paste this example into an HTML document. Assigning it to innerHTML skips shadow root creation.</p>
+  <p class="renderer"><strong>Electron</strong> Render a styled widget in the initial HTML without calling attachShadow or cloning a template in a startup script.</p>
+  <p class="reading"><a href="https://medium.com/@grimicorn/declarative-shadow-dom-web-components-that-render-before-your-javascript-does-e97b375e5410">Danny Holloran on Medium</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template">MDN reference</a></p>
+ </div>
+</section>
+
+<section id="interestfor" aria-labelledby="interestfor-title" tabindex="-1">
+ <div class="section-title"><span class="number">15</span><h2 id="interestfor-title">interestfor</h2></div>
+ <p class="desc">Hover over the station code or focus it with Tab and pause. The browser manages the preview delay and dismissal. You can also click or tap to open it.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset interestfor example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><button interestfor="station" popovertarget="station">HND · Airport guide</button>
+<div popover id="station">
+  <h3>Tokyo Haneda Airport</h3>
+  <p>Take the monorail to Hamamatsuchō for central Tokyo.</p>
+</div></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy interestfor code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;button</span> <span class="attr">interestfor</span>=<span class="value">"station"</span> <span class="attr">popovertarget</span>=<span class="value">"station"</span><span class="tag">&gt;</span>HND · Airport guide<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">popover</span> <span class="attr">id</span>=<span class="value">"station"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h3</span><span class="tag">&gt;</span>Tokyo Haneda Airport<span class="tag">&lt;/h3</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span><span class="tag">&gt;</span>Take the monorail to Hamamatsuchō for central Tokyo.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-interestfor">
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>142</strong><time datetime="2025">2025</time></td><td><strong>39</strong><time datetime="2025">2025</time></td><td><strong>142</strong><time datetime="2025">2025</time></td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td><strong>126</strong><time datetime="2026">2026</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>142</strong><time datetime="2025">2025</time></td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td><strong>30.0</strong><time datetime="2026">2026</time></td></tr></table></div>
+  <p class="note">— Hover and focus previews are unavailable. The popovertarget fallback still works on click in browsers with popover support.</p>
+  <p class="renderer"><strong>Electron</strong> Preview a project or file on focus and hover. Retain a click target for touch and older app builds.</p>
+  <p class="reading"><a href="https://medium.com/@tangweikun123/stop-wiring-mouseenter-just-to-show-a-tooltip-use-interestfor-25a484fefe3d">Neo Tang on Medium</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers">MDN reference</a></p>
+ </div>
+</section>
+
+<section id="picture" aria-labelledby="picture-title" tabindex="-1">
+ <div class="section-title"><span class="number">16</span><h2 id="picture-title">&lt;picture&gt; <span>+</span> &lt;source&gt;</h2></div>
+ <p class="desc">Resize the browser across <strong>640 px</strong>. The browser swaps the blue mountain panorama for a close-up of the sunset on smaller screens, without a resize listener.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset picture example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><picture>
+  <source media="(max-width: 640px)"
+    srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20140%20100'%3E%3Cpath%20fill='%23ffc98c'%20d='M0%200H140V100H0z'/%3E%3Ccircle%20cx='70'%20cy='48'%20r='33'%20fill='%23f65'/%3E%3Cpath%20fill='%23243975'%20d='M0%20100V71L39%2054%2078%2074%20117%2052%20140%2062V100Z'/%3E%3C/svg%3E">
+  <img alt="Sun over the mountains of Japan"
+    src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20100'%3E%3Cpath%20fill='%23b9deff'%20d='M0%200H320V100H0z'/%3E%3Ccircle%20cx='245'%20cy='38'%20r='25'%20fill='%23f65'/%3E%3Cpath%20fill='%233261ca'%20d='M0%2086L46%2050%2098%2076%20161%2014%20245%2082%20301%2055%20320%2068V100H0Z'/%3E%3Cpath%20fill='white'%20d='M131%2044L161%2014%20195%2042%20163%2033%20148%2044%20150%2036Z'/%3E%3C/svg%3E">
+</picture></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy picture code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;picture</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">media</span>=<span class="value">"(max-width: 640px)"</span>
+    <span class="attr">srcset</span>=<span class="value">"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20140%20100'%3E%3Cpath%20fill='%23ffc98c'%20d='M0%200H140V100H0z'/%3E%3Ccircle%20cx='70'%20cy='48'%20r='33'%20fill='%23f65'/%3E%3Cpath%20fill='%23243975'%20d='M0%20100V71L39%2054%2078%2074%20117%2052%20140%2062V100Z'/%3E%3C/svg%3E"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">alt</span>=<span class="value">"Sun over the mountains of Japan"</span>
+    <span class="attr">src</span>=<span class="value">"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20100'%3E%3Cpath%20fill='%23b9deff'%20d='M0%200H320V100H0z'/%3E%3Ccircle%20cx='245'%20cy='38'%20r='25'%20fill='%23f65'/%3E%3Cpath%20fill='%233261ca'%20d='M0%2086L46%2050%2098%2076%20161%2014%20245%2082%20301%2055%20320%2068V100H0Z'/%3E%3Cpath%20fill='white'%20d='M131%2044L161%2014%20195%2042%20163%2033%20148%2044%20150%2036Z'/%3E%3C/svg%3E"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/picture</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-picture">
+  <div class="row"><h3>Compatibility</h3><span class="hint">Version &amp; year · ¹ Electron estimate</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Electron¹</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>38</strong><time datetime="2014">2014</time></td><td><strong>≤1.0</strong><time datetime="2016">2016</time></td><td><strong>13</strong><time datetime="2015">2015</time></td><td><strong>38</strong><time datetime="2015">2015</time></td><td><strong>9.1</strong><time datetime="2016">2016</time></td><td><strong>25</strong><time datetime="2014">2014</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>38</strong><time datetime="2014">2014</time></td><td><strong>38</strong><time datetime="2015">2015</time></td><td><strong>9.3</strong><time datetime="2016">2016</time></td><td><strong>3.0</strong><time datetime="2015">2015</time></td></tr></table></div>
+  <p class="note">This established HTML feature chooses an image using the viewport width. The artwork is embedded so you can run the snippet offline.</p>
+  <p class="renderer"><strong>Electron</strong> Swap artwork as a resizable app window narrows. The media query follows the renderer viewport without a window resize handler.</p>
+  <p class="reading"><a href="https://medium.com/expedia-group-tech/images-on-web-part-2-implementing-responsive-images-ca1d30f533f8">Jorge Barco on Medium</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture">MDN reference</a></p>
  </div>
 </section>
   </main>
  </div>
- <footer><p>Examples adapted from <a href="https://medium.com/@kaklotarrahul79/10-html-attributes-youve-never-used-that-replace-javascript-e52d3659d83e">Rahul Kaklotar’s article</a>. Versions and release years from <a href="https://github.com/mdn/browser-compat-data/releases/tag/v8.1.13">MDN Browser Compatibility Data 8.1.13</a>.</p><a href="#top">Back to top ↑</a></footer>
+ <footer><p>The first 10 examples draw on <a href="https://medium.com/@kaklotarrahul79/10-html-attributes-youve-never-used-that-replace-javascript-e52d3659d83e">Rahul Kaklotar’s article</a>. Browser data from <a href="https://github.com/mdn/browser-compat-data/releases/tag/v8.1.13">MDN Browser Compatibility Data 8.1.13</a>. <br>Examples 11–16 were tested without page scripts in <a href="https://releases.electronjs.org/release/v45.7.0">Electron 45.7.0</a> on macOS. <br>¹ Electron estimates use the first stable release from 1.0 onward with a matching or newer Chromium major. ≤1.0 marks features already available in Chromium by Electron 1.0. Check <a href="https://releases.electronjs.org/">Electron releases</a> and test your packaged app.</p><a href="#top">Back to top ↑</a></footer>
 </div>
 <script>
 const sections = [...document.querySelectorAll('main section')];
@@ -714,7 +1032,12 @@ for (const section of sections) {
     if (location.hash === '#answer' && section.id === 'hidden')
       history.replaceState(null, '', '#hidden');
     if (section.id === 'lazy') restartClock();
-    sample.innerHTML = code.textContent;
+    // The HTML parser creates declarative shadow roots once. Keep the host on reset.
+    if (section.id === 'template') {
+      sample.querySelector('[slot="passenger"]').textContent = 'Alex Morgan';
+    } else {
+      sample.innerHTML = code.textContent;
+    }
     if (section.id === 'lazy') markVisible();
     const status=section.querySelector('.copy-status');
     status.textContent = 'Example reset';
