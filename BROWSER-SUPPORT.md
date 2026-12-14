@@ -2,9 +2,11 @@
 
 [Open Attribute Lab](https://marcram.github.io/components/) · [Jump to new examples](https://marcram.github.io/components/#details) · [Mobile support](#mobile)
 
-Select a feature to open its live example. Bold numbers mark the start of continuous default support. The year appears below each version. **—** indicates no stable support or release year. **†** marks partial support. Lazy loading and dialog controls each have two rows because their capabilities shipped separately.
+Select a feature to open its live example. The bold number gives the first version with continuous support by default. The year below the number gives the release year. **—** indicates that no stable version or release year is available. **†** indicates partial support. Lazy loading and dialog controls each have two rows. The browser can support one part of the feature before it supports the other.
 
-Examples 11–16 were tested as standalone HTML and CSS in a sandboxed [Electron 45.7.0](https://releases.electronjs.org/release/v45.7.0) renderer on macOS. Earlier Electron versions are estimates.
+We tested examples 11 to 16 with only HTML and CSS. We used a sandboxed [Electron 45.7.0](https://releases.electronjs.org/release/v45.7.0) renderer on macOS.
+
+The tables give versions for the listed HTML features. The CSS in an example can have different requirements. For example, the browser can support popovers before it supports [CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-area). In examples 1, 12 and 15, select **Default** to see the browser position. Select **Styled** to apply the example CSS.
 
 ## Desktop
 
@@ -46,7 +48,9 @@ Examples 11–16 were tested as standalone HTML and CSS in a sandboxed [Electron
 | [`<picture>` + `<source>`](https://marcram.github.io/components/#picture) | **38** | **≤1.0** | **13** | **38** | **9.1** | **25** |
 | *Release year* | 2014 | 2016 | 2015 | 2015 | 2016 | 2014 |
 
-¹ **Electron versions are estimates.** They show the first stable release from 1.0 onward whose bundled Chromium reached the Chrome version listed, using [Electron’s release history](https://releases.electronjs.org/). ≤1.0 means the feature predates that cutoff. The year is the Electron release year. Check [process.versions.chrome](https://www.electronjs.org/docs/latest/api/process#processversionschrome-readonly) in your main process and test the renderer in the version you ship. Hardware, platform UI and app policies can change the result.
+¹ **Electron versions are estimates.** The comparison starts at Electron 1.0. Each entry gives the first [stable Electron release](https://releases.electronjs.org/) with a Chromium version equal to or higher than the Chrome version. The symbol ≤1.0 includes earlier versions. The year is the Electron release year.
+
+Check [process.versions.chrome](https://www.electronjs.org/docs/latest/api/process#processversionschrome-readonly) in the main process. Test the feature in the renderer of your application. The hardware, operating system and application settings can change the result.
 
 ## Mobile
 
@@ -103,7 +107,7 @@ Examples 11–16 were tested as standalone HTML and CSS in a sandboxed [Electron
 
 ## Data sources
 
-Version numbers come from [MDN Browser Compatibility Data 8.1.13](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.13) (December 10, 2026), using the records for [global attributes](https://github.com/mdn/browser-compat-data/blob/v8.1.13/html/global_attributes.json) and [individual elements](https://github.com/mdn/browser-compat-data/tree/v8.1.13/html/elements). Years come from [MDN’s browser release dates](https://github.com/mdn/browser-compat-data/tree/v8.1.13/browsers). The table uses the later version when an example requires two features. Versions apply to the listed attributes. Other features in a snippet may have different requirements.
+The tables use [MDN Browser Compatibility Data 8.1.13](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.13) from December 10, 2026. The records for [global attributes](https://github.com/mdn/browser-compat-data/blob/v8.1.13/html/global_attributes.json) and [individual elements](https://github.com/mdn/browser-compat-data/tree/v8.1.13/html/elements) give the version numbers. [MDN browser release dates](https://github.com/mdn/browser-compat-data/tree/v8.1.13/browsers) give the years. If a row requires two features, the table gives the later version.
 
 ## Further reading on Medium
 

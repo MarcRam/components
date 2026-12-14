@@ -1,3 +1,6 @@
 .DS_Store
 # Keep locally saved source material out of the public repository.
 /research sources/
+
+# Local formatting tools
+/node_modules/
