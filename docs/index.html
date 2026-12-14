@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML attributes · Attribute Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fff;--ink:#121f36;--muted:#54637a;--rule:#dce3ec;--blue:#2454dc;--wash:#edf3ff;--panel:#f6f9fd;--dot:#d4dfee;--green:#148054;--shadow:0 3px 5px #14255308,0 10px 24px #1b39630c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:root[data-dark]{color-scheme:dark;--paper:#111a2a;--ink:#ecf3ff;--muted:#a6b7d2;--rule:#31415b;--blue:#92baff;--wash:#24395c;--panel:#18243a;--dot:#334461;--green:#60dcb0;--shadow:0 4px 18px #0003}
+html{scroll-padding-top:94px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,a,select{font:inherit;color:inherit}
+a{color:var(--blue);text-underline-offset:3px}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0}
+button,a{touch-action:manipulation}
+button:hover,a:hover{filter:brightness(.9)}
+:focus-visible{outline:3px solid #f79840;outline-offset:4px}
+h1,h2,h3,p,pre{margin:0}
+svg{display:block;flex-shrink:0}
+.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.row,.action,.brand,.tools,.status,.btn,.copy,.nav-link{display:flex;align-items:center;gap:9px}
+.row{justify-content:space-between}
+.wrap{max-width:1180px;width:90%;margin:auto}
+header{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--rule)}
+header .row{height:66px}
+.brand{font-size:21px;letter-spacing:-.9px;font-weight:750;color:var(--ink);text-decoration:none}
+.tools{gap:19px}
+.action,.copy{font-size:14px;font-weight:550;text-decoration:none;color:var(--muted);gap:6px}
+.action:hover,.nav-link:hover{color:var(--blue)}
+.tools .action svg{width:16px}
+#theme{border-left:1px solid var(--rule);padding:4px 3px 4px 19px;color:var(--ink)}
+#theme svg{width:20px;height:20px}
+[data-dark] .moon,:root:not([data-dark]) .sun{display:none}
+.hero{position:relative;min-height:204px;overflow:hidden;border-bottom:1px solid var(--rule);padding:36px 0}
+h1{font-size:clamp(42px,4.5vw,64px);font-weight:750;line-height:1.1;letter-spacing:-.058em}
+h1 span{color:var(--blue)}
+.hero p{margin-top:13px;font-size:17px;color:var(--muted);letter-spacing:-.25px}
+.hero-art{width:340px;height:190px;margin-right:15px;position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(32px,5vw,78px);margin-top:38px}
+aside{position:sticky;top:103px;align-self:start;max-height:calc(100vh - 115px);overflow:auto;padding-right:20px;border-right:1px solid var(--rule)}
+.eyebrow,.status,.language{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+aside .eyebrow{padding:4px 12px 14px}
+.nav-link{font:500 14px/1.4 var(--mono);text-decoration:none;color:var(--muted);padding:12px 11px;border-radius:7px;gap:13px;margin-bottom:2px}
+.nav-link span{font:500 12px var(--mono);color:var(--muted);opacity:.86}
+.nav-link[aria-current],.nav-link:hover{background:var(--wash)}
+.nav-link[aria-current],.nav-link[aria-current] span{color:var(--blue);font-weight:700}
+.mobile{display:none}
+main{min-width:0}
+section{padding-bottom:54px;border-bottom:1px solid var(--rule);margin-bottom:46px}
+section:last-child{margin-bottom:0;border:0}
+.section-title{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.number{font:600 14px var(--mono);color:var(--blue);background:var(--wash);padding:7px 8px;border-radius:7px}
+h2{font:650 clamp(22px,2vw,29px)/1.25 var(--mono);letter-spacing:-.052em;overflow-wrap:anywhere}
+h2 span{color:var(--muted);font-weight:400}
+.desc,.note,footer{color:var(--muted)}
+.desc{margin:10px 0 20px;max-width:84ch}
+.live{border:1px solid var(--rule);border-radius:14px;background:radial-gradient(var(--dot) .85px,transparent 1px) 0 0 / 16px 16px,var(--panel);padding:13px 18px 20px}
+.live .row{margin-bottom:8px}
+.status{letter-spacing:1.1px;gap:8px}
+.status:before{content:"";width:7px;height:7px;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 11%,transparent);border-radius:50%}
+.reset{font-size:13px;min-height:30px}
+.reset svg{width:15px}
+.stage{display:grid;place-items:center;padding:10px 0 20px;min-height:135px;grid-template-columns:minmax(0,1fr)}
+.card,.sample:not(.trip .sample){background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--rule);border-radius:12px;max-width:100%}
+.sample:not(.trip .sample){width:min(475px,100%);padding:22px;display:grid;gap:15px}
+.trip{display:flex;align-items:center;gap:20px;width:min(560px,100%);padding:12px 20px 12px 12px}
+.trip>svg{width:134px;border-radius:7px}
+.trip h3{font-size:21px;line-height:1.3;letter-spacing:-.6px}
+.trip p{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:14px;margin-top:4px}
+.trip p svg{width:15px}
+.trip .sample{margin-left:auto}
+.btn,.trip button,input[type=file]::file-selector-button{width:fit-content;background:#2454dc;color:white;padding:10px 17px;border:0;border-radius:8px;font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover,.trip button:hover,input[type=file]::file-selector-button:hover{background:#1942be}
+[popover]{width:min(360px,90%);border-radius:18px;box-shadow:0 12px 100px #0b183e38;padding:28px;color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
+[popover]::backdrop{background:#10214166}
+[popover] p{display:block;margin:12px 0 23px;font-size:16px}
+label,.sample strong,.sample summary{font-size:14px;font-weight:600}
+input:not([type=checkbox]),[contenteditable],select{display:block;min-width:0;max-width:100%;width:100%;padding:10px 12px;border-radius:7px;border:1px solid var(--rule);background-color:var(--panel);margin-top:6px;font-size:16px;color:var(--ink);font-weight:400}
+input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;vertical-align:middle}
+[inert]{opacity:.45}
+output{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+output:empty{display:none}
+.sample div:has(>label){display:grid;gap:10px}
+#answer p{background:var(--wash);border-left:3px solid var(--blue);padding:12px 14px}
+#answer[hidden]{margin:-7px 0}
+#lazy .sample{width:min(590px,100%)}
+.media{display:flex;gap:12px;flex-wrap:wrap}
+.media>*{min-width:0;flex:1 1 150px;object-fit:contain;background:white;border:1px solid var(--rule);border-radius:6px}
+[contenteditable]{font-size:21px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+input[type=file]::file-selector-button{margin-right:10px;padding:6px 10px}
+.source{background:#111d32;color:#e7ecff;border-radius:12px;overflow:hidden;margin-top:16px}
+.source .row{height:47px;border-bottom:1px solid #ffffff1a;padding:0 18px}
+.language{display:flex;align-items:center;gap:9px;color:#d0d9ec;font:600 13px var(--mono);letter-spacing:.5px}
+.language svg{color:#8eb2ff}
+.copy{color:#e0eaff;font-size:13px;min-height:32px}
+.copy:hover{color:#fff}
+.copy svg{width:16px}
+pre{padding:18px 21px 21px;font:14px/1.72 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre code{font:inherit}
+.tag{color:#83c4ff}.attr{color:#ecacfc}.value{color:#a1e3c4}.comment{color:#a0b0c8}
+.support{margin-top:25px}
+.support h3{font-size:19px;letter-spacing:-.5px}
+.support .hint{font-size:13px;color:var(--muted)}
+.tables{display:grid;grid-template-columns:5fr 4fr;gap:14px;margin-top:12px}
+table{width:100%;table-layout:fixed;text-align:center;border-spacing:0;overflow:hidden;border:1px solid var(--rule);border-radius:10px;font-size:13px}
+th{background:var(--panel);font-weight:600;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--rule);font-size:12px;line-height:1.3}
+th+th,td+td{border-left:1px solid var(--rule)}
+td{padding:10px 0;font-variant-numeric:tabular-nums;line-height:1.4}
+td strong,td time{display:block}
+td strong{font-size:16px}
+td time{color:var(--muted);font-size:13px}
+caption{text-align:left;padding-bottom:6px;color:var(--muted);font-weight:550;font-size:13px}
+.note{margin-top:10px;font-size:14px}
+footer{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:26px 0 38px;font-size:14px;gap:20px}
+footer a{white-space:nowrap}
+@media(max-width:1120px){
+ .layout{grid-template-columns:215px minmax(0,1fr);gap:30px}
+ aside{padding-right:12px}
+ .hero-art{margin:0;width:280px}
+ .tables{grid-template-columns:1fr}
+ .nav-link{padding-inline:8px;gap:9px}
+}
+@media(max-width:960px){
+ .hero-art{width:225px}
+ .hero p{max-width:440px}
+ .hero{min-height:174px}
+ .trip{gap:12px;padding-right:12px}
+ .trip>svg{width:90px}
+ .trip h3{font-size:18px}
+ .trip p{font-size:12px}
+ .layout{grid-template-columns:minmax(0,1fr);margin-top:0}
+ aside{display:none}
+ .mobile{display:flex;align-items:center;gap:15px;padding:12px 0;background:var(--paper);border-bottom:1px solid var(--rule)}
+ .mobile select{flex:1;font:550 14px var(--mono);margin:0;padding:8px}
+ .mobile label{font-size:13px;color:var(--muted)}
+ html{scroll-padding-top:150px}
+}
+@media(max-width:660px){
+ body{font-size:15px}
+ header .row{height:55px}
+ .brand{font-size:18px;gap:6px}
+ .brand svg{width:27px}
+ .tools{gap:12px}.tools .action{font-size:12px}
+ #theme{padding-left:12px}
+ .hero{min-height:0;padding:24px 0}
+ .hero-art{display:none}
+ .hero h1{font-size:clamp(32px,9vw,44px)}
+ .hero p{font-size:15px;margin-top:10px}
+ .layout{margin-top:2px}
+ .section-title{gap:8px;align-items:baseline;flex-wrap:nowrap}
+ .number{font-size:12px;padding:5px 6px}
+ h2{font-size:clamp(17px,4.7vw,23px)}
+ .desc{margin:9px 0 15px}
+ .live{padding:10px 12px 12px}
+ .stage{padding:6px 0 14px}
+ .trip{max-width:300px;flex-wrap:wrap}
+ .trip>svg{width:33%}
+ .trip .sample,.trip .sample>button{width:100%}
+ .sample:not(.trip .sample){padding:15px}
+ .trip p{font-size:13px}
+ .status{font-size:10px}
+ pre{font-size:12.5px;padding:14px;line-height:1.65}
+ .source .row{padding-inline:14px;height:43px}
+ .support>.row,footer{align-items:flex-start;flex-direction:column;gap:2px}
+ .support h3{font-size:18px}
+ .support{margin-top:18px}
+ section{margin-bottom:30px;padding-bottom:34px}
+ th{font-size:11px}
+ td strong{font-size:15px}
+ footer{gap:14px}
+ html{scroll-padding-top:132px}
+}
+@media(max-width:360px){.tools .action{font-size:0;gap:0}.trip p svg{display:none}.trip>svg{width:29%}th{font-size:10px}}
+@media print{header,aside,.hero-art,.reset,.copy,.mobile{display:none}.layout{display:block}.source{print-color-adjust:exact}.support,.source,.live{break-inside:avoid}}
+
+#enterkeyhint form{display:grid;gap:13px}
+#enterkeyhint form button,#download .sample a{display:block;width:fit-content;padding:9px 16px;border-radius:8px;background:#2454dc;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+#photo{max-width:100%;border-radius:6px}
+#download .sample{justify-items:center}
+#lazy output{font-size:13px}
+#hidden .sample{gap:12px}
+#answer{scroll-margin-top:170px}
+#answer[hidden]{margin:0}
+#support-lazy .tables+.tables{margin-top:20px}
+#list input{margin:0}
+#contenteditable [contenteditable]{font-weight:400}
+#contenteditable p{font-size:19px}
+.copy-status{position:absolute;width:1px;height:1px;overflow:hidden}
+@media(min-width:1121px) and (max-width:1210px){th{font-size:11px}}
+
+@media(min-width:1121px){th{height:50px}}
+@media(max-width:960px){.layout{margin-top:26px}.mobile{border-bottom:0}}
+input[type=file]{font-size:13px!important;padding:6px!important;text-overflow:ellipsis}
+@media(max-width:380px){input[type=file]::file-selector-button{font-size:12px;margin-right:5px;padding:6px}}
+section:focus{outline:0}
+#clock{margin:14px auto 0;text-align:center;font-variant-numeric:tabular-nums;background:var(--panel);padding:3px 8px;border-radius:6px}
+#photo{max-height:270px;object-fit:contain}
+
+</style>
+</head>
+<body id="top">
+<script>
+let times={}, started=0;
+const elapsed=()=>((performance.now()-started)/1000).toFixed(2);
+document.addEventListener('load',event=>{
+  if (!event.target.closest?.('#lazy .media')) return;
+  times[event.target.tagName==='IMG'?'Image':'Frame']=elapsed();
+  if(window.clockReady) paintClock();
+},true);
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+ </defs>
+</svg>
+<header>
+ <div class="wrap">
+  <div class="row">
+   <a class="brand" href="#top">
+    <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#163fa7" d="M1 24 18 15 35 24 18 33Z"/><path fill="#72a5ff" stroke="var(--paper)" stroke-width="1.5" d="M1 18 18 9 35 18 18 27Z"/><path fill="#2a5df5" stroke="var(--paper)" stroke-width="1.5" d="M1 12 18 3 35 12 18 21Z"/></svg>
+    Attribute Lab
+   </a>
+   <div class="tools">
+    <a class="action" href="https://medium.com/@kaklotarrahul79/10-html-attributes-youve-never-used-that-replace-javascript-e52d3659d83e" target="_blank" rel="noopener">Original article <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    <button id="theme" aria-label="Dark mode" title="Toggle dark mode" aria-pressed="false">
+     <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>
+     <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+   </div>
+  </div>
+  <div class="mobile"><label for="jump">Examples</label><select id="jump"><option value="popover">01  popover</option>
+<option value="inert">02  inert</option>
+<option value="hidden">03  hidden</option>
+<option value="list">04  list</option>
+<option value="lazy">05  loading</option>
+<option value="inputmode">06  inputmode</option>
+<option value="enterkeyhint">07  enterkeyhint</option>
+<option value="contenteditable">08  contenteditable</option>
+<option value="capture">09  capture</option>
+<option value="download">10  download</option></select></div>
+ </div>
+</header>
+<div class="wrap">
+ <div class="hero row">
+  <div><h1>HTML attributes<span>.</span></h1>
+  <p>Try 10 live examples, copy the HTML, and check browser support.</p></div>
+  <svg class="hero-art" viewBox="0 0 340 190" aria-hidden="true">
+   <defs>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.05" fill="#7991c6" opacity=".5"/></pattern>
+    <linearGradient id="plate" x2=".8" y2="1"><stop stop-color="#618fff"/><stop offset="1" stop-color="#1546eb"/></linearGradient>
+    <path id="sheet" d="M-92-4-9-44Q0-48 9-44L92-4Q100 0 92 4L9 44Q0 48-9 44L-92 4Q-100 0-92-4Z"/>
+   </defs>
+   <rect x="8" y="26" width="317" height="143" fill="url(#dots)"/>
+   <g fill="none" stroke="#7798ed" stroke-width="1.3"><path d="M20 88 111 44m125 90 68-33m-269 30 50 24M244 29l54 26" stroke-dasharray="4 4"/>
+   <path d="M55 52v12m-6-6h12m224 70v12m-6-6h12M239 15v10m-5-5h10"/></g>
+   <g transform="translate(168 64)" stroke-linejoin="round">
+    <use href="#sheet" y="59" fill="#abc8ff" stroke="#4876f5" stroke-width="1.5"/>
+    <use href="#sheet" y="54" fill="#e4eeff" stroke="#4876f5" stroke-width="1.5"/>
+    <use href="#sheet" y="32" fill="#729fff" stroke="#295ae8" stroke-width="1.5"/>
+    <use href="#sheet" y="27" fill="#accbff" stroke="#295ae8" stroke-width="1.5"/>
+    <use href="#sheet" y="6" fill="#153abf" stroke="#113fbe" stroke-width="1.5"/>
+    <use href="#sheet" fill="url(#plate)" stroke="#2352d9" stroke-width="1.5"/>
+    <g transform="matrix(1 .48 -1 .48 0 0)" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"><path d="M-14-10-25 0-14 10M14-10 25 0 14 10M5-17-5 17"/></g>
+   </g>
+   <g stroke="#ed702e" stroke-width="1.2" stroke-linejoin="round"><path fill="#ffb178" d="M38 106 53 98 68 106V123L53 131 38 123Z"/><path fill="#ff854a" d="M53 114 68 106V123L53 131Z"/><path fill="#ffe1b9" d="M38 106 53 98 68 106 53 114Z"/></g>
+   <circle cx="284" cy="74" r="7" fill="#ff9457"/><circle cx="122" cy="163" r="4" fill="#285bfb"/>
+  </svg>
+ </div>
+ <div class="layout">
+  <aside><nav aria-label="Examples"><div class="eyebrow">Examples</div><a class="nav-link" href="#popover"><span>01</span>popover</a>
+<a class="nav-link" href="#inert"><span>02</span>inert</a>
+<a class="nav-link" href="#hidden"><span>03</span>hidden</a>
+<a class="nav-link" href="#list"><span>04</span>list</a>
+<a class="nav-link" href="#lazy"><span>05</span>loading</a>
+<a class="nav-link" href="#inputmode"><span>06</span>inputmode</a>
+<a class="nav-link" href="#enterkeyhint"><span>07</span>enterkeyhint</a>
+<a class="nav-link" href="#contenteditable"><span>08</span>contenteditable</a>
+<a class="nav-link" href="#capture"><span>09</span>capture</a>
+<a class="nav-link" href="#download"><span>10</span>download</a></nav></aside>
+  <main>
+<section id="popover" aria-labelledby="popover-title" tabindex="-1">
+ <div class="section-title"><span class="number">01</span><h2 id="popover-title">popover <span>+</span> popovertarget</h2></div>
+ <p class="desc">Open the trip details. Click outside the popover or press <strong>Esc</strong> to dismiss it.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset popover example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="trip card"><svg viewBox="0 0 200 136" role="img" aria-label="Mount Fuji and its reflection in a lake">
+ <rect width="200" height="136" fill="#b7dbff"/>
+ <circle cx="147" cy="36" r="21" fill="#fc734f"/>
+ <path fill="#f6fbff" d="M0 30h18q6-14 19-5 14-2 20 6h16v3H0Zm131 19h28q10-10 20-4 9-5 21-3v9h-69Z"/>
+ <path fill="#739feb" d="M0 76 34 59 63 69 129 54 171 72 200 61V106H0Z"/>
+ <path fill="#335fd3" d="M0 96 55 67 88 32 102 32 133 64 188 96Z"/>
+ <path fill="#2344ab" d="M89 32 60 96H0L55 67Z"/>
+ <path fill="#597fe9" d="m102 32 31 32 55 32h-60Z"/>
+ <path fill="#fff" d="m88 32 14 0 25 26-21-11 5 11-15-12-9 12 1-12-25 14Z"/>
+ <path fill="#172f81" d="M0 76 20 75 47 83 75 88 105 91 150 84 200 73V109H0Z"/>
+ <path fill="#79bcff" d="M0 94H200V136H0Z"/>
+ <path fill="#4284e3" d="M34 94 95 131 151 94Z"/>
+ <path stroke="#d6eeff" stroke-width="2" d="M15 98h69m28 1h57m-98 7h56m-72 9h40m8-2h75m-99 9h27m-49 7h64"/>
+ <path fill="#0d2557" d="M0 65 13 78 17 72 23 90 38 91 57 104 0 113ZM200 86 188 105 169 110 155 124 105 136H200Z"/>
+</svg>
+<div><h3>Mount Fuji</h3><p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Yamanashi, Japan</p></div><div class="sample"><button popovertarget="trip-info">Trip details</button>
+
+<div id="trip-info" popover>
+  <h3>Mount Fuji day trip</h3>
+  <p>Meet at Shinjuku Station at 8 AM. Bring a warm layer for the lake.</p>
+  <button popovertarget="trip-info" popovertargetaction="hide">Close</button>
+</div></div></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy popover code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;button</span> <span class="attr">popovertarget</span>=<span class="value">"trip-info"</span><span class="tag">&gt;</span>Trip details<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="value">"trip-info"</span> <span class="attr">popover</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h3</span><span class="tag">&gt;</span>Mount Fuji day trip<span class="tag">&lt;/h3</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span><span class="tag">&gt;</span>Meet at Shinjuku Station at 8 AM. Bring a warm layer for the lake.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">popovertarget</span>=<span class="value">"trip-info"</span> <span class="attr">popovertargetaction</span>=<span class="value">"hide"</span><span class="tag">&gt;</span>Close<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-popover">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>114</strong><time datetime="2023">2023</time></td><td><strong>114</strong><time datetime="2023">2023</time></td><td><strong>125</strong><time datetime="2024">2024</time></td><td><strong>17</strong><time datetime="2023">2023</time></td><td><strong>100</strong><time datetime="2023">2023</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>114</strong><time datetime="2023">2023</time></td><td><strong>125</strong><time datetime="2024">2024</time></td><td><strong>17</strong><time datetime="2023">2023</time></td><td><strong>23.0</strong><time datetime="2023">2023</time></td></tr></table></div>
+
+ </div>
+</section>
+
+<section id="inert" aria-labelledby="inert-title" tabindex="-1">
+ <div class="section-title"><span class="number">02</span><h2 id="inert-title">inert</h2></div>
+ <p class="desc">Unlock the itinerary to edit it. Lock it again and press <strong>Tab</strong> to see the browser skip both controls.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset inert example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><label>
+  <input type="checkbox" checked
+    onchange="document.getElementById('plan').inert = this.checked">
+  Lock itinerary
+</label>
+<div id="plan" inert>
+  <label>Destination <input value="Kyoto"></label>
+  <label><input type="checkbox"> Add a temple tour</label>
+</div></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy inert code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;label</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"checkbox"</span> <span class="attr">checked</span>
+    <span class="attr">onchange</span>=<span class="value">"document.getElementById('plan').inert = this.checked"</span><span class="tag">&gt;</span>
+  Lock itinerary
+<span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="value">"plan"</span> <span class="attr">inert</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label</span><span class="tag">&gt;</span>Destination <span class="tag">&lt;input</span> <span class="attr">value</span>=<span class="value">"Kyoto"</span><span class="tag">&gt;</span><span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label</span><span class="tag">&gt;</span><span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"checkbox"</span><span class="tag">&gt;</span> Add a temple tour<span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-inert">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>112</strong><time datetime="2023">2023</time></td><td><strong>15.5</strong><time datetime="2022">2022</time></td><td><strong>88</strong><time datetime="2022">2022</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>112</strong><time datetime="2023">2023</time></td><td><strong>15.5</strong><time datetime="2022">2022</time></td><td><strong>19.0</strong><time datetime="2022">2022</time></td></tr></table></div>
+
+ </div>
+</section>
+
+<section id="hidden" aria-labelledby="hidden-title" tabindex="-1">
+ <div class="section-title"><span class="number">03</span><h2 id="hidden-title">hidden=<wbr>"until-found"</h2></div>
+ <p class="desc">Use Find in Page (⌘F or Ctrl+F) to search for <strong>red</strong> followed by a space and <strong>maple</strong>. Or follow the hint link to reveal the answer.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset hidden example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><a href="#answer">Reveal the autumn viewing spot</a>
+<div id="answer" hidden="until-found">
+  <p>See the <strong>red</strong> maple trees at Tōfuku-ji in Kyoto.</p>
+</div></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy hidden code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="value">"#answer"</span><span class="tag">&gt;</span>Reveal the autumn viewing spot<span class="tag">&lt;/a</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="value">"answer"</span> <span class="attr">hidden</span>=<span class="value">"until-found"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span><span class="tag">&gt;</span>See the <span class="tag">&lt;strong</span><span class="tag">&gt;</span>red<span class="tag">&lt;/strong</span><span class="tag">&gt;</span> maple trees at Tōfuku-ji in Kyoto.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-hidden">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>148</strong><time datetime="2026">2026</time></td><td><strong>26.2†</strong><time datetime="2025">2025</time></td><td><strong>88</strong><time datetime="2022">2022</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>102</strong><time datetime="2022">2022</time></td><td><strong>148</strong><time datetime="2026">2026</time></td><td><strong>26.2†</strong><time datetime="2025">2025</time></td><td><strong>19.0</strong><time datetime="2022">2022</time></td></tr></table></div>
+  <p class="note">† Safari can reveal a match without scrolling to it. Firefox 139–147 also had partial support.</p>
+ </div>
+</section>
+
+<section id="list" aria-labelledby="list-title" tabindex="-1">
+ <div class="section-title"><span class="number">04</span><h2 id="list-title">list <span>+</span> &lt;datalist&gt;</h2></div>
+ <p class="desc">Type <strong>Ko</strong> to filter the suggestions. You can choose a city or enter your own.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset list example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><label for="city">Next stop</label>
+<input id="city" list="cities" placeholder="Type a city" autocomplete="off">
+<datalist id="cities">
+  <option value="Kobe"></option>
+  <option value="Kochi"></option>
+  <option value="Komatsu"></option>
+  <option value="Kyoto"></option>
+  <option value="Osaka"></option>
+  <option value="Tokyo"></option>
+</datalist></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy list code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="value">"city"</span><span class="tag">&gt;</span>Next stop<span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="value">"city"</span> <span class="attr">list</span>=<span class="value">"cities"</span> <span class="attr">placeholder</span>=<span class="value">"Type a city"</span> <span class="attr">autocomplete</span>=<span class="value">"off"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;datalist</span> <span class="attr">id</span>=<span class="value">"cities"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"Kobe"</span><span class="tag">&gt;</span><span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"Kochi"</span><span class="tag">&gt;</span><span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"Komatsu"</span><span class="tag">&gt;</span><span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"Kyoto"</span><span class="tag">&gt;</span><span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"Osaka"</span><span class="tag">&gt;</span><span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"Tokyo"</span><span class="tag">&gt;</span><span class="tag">&lt;/option</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/datalist</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-list">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>20</strong><time datetime="2012">2012</time></td><td><strong>12</strong><time datetime="2015">2015</time></td><td><strong>4</strong><time datetime="2011">2011</time></td><td><strong>12.1</strong><time datetime="2019">2019</time></td><td><strong>15</strong><time datetime="2013">2013</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>33</strong><time datetime="2014">2014</time></td><td><strong>4</strong><time datetime="2011">2011</time></td><td><strong>12.2</strong><time datetime="2019">2019</time></td><td><strong>2.0</strong><time datetime="2014">2014</time></td></tr></table></div>
+  <p class="note">Versions cover suggestions for text inputs. Other input types may differ.</p>
+ </div>
+</section>
+
+<section id="lazy" aria-labelledby="lazy-title" tabindex="-1">
+ <div class="section-title"><span class="number">05</span><h2 id="lazy-title">loading=<wbr>"lazy"</h2></div>
+ <p class="desc">The browser decides when to load the flag and the language card as you approach this section. Compare their load times with the time you reached the example.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset loading example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><div class="media">
+  <img loading="lazy" width="180" height="120" alt="Flag of Japan"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 120'%3E%3Ccircle cx='90' cy='60' r='36' fill='%23bc002d'/%3E%3C/svg%3E">
+  <iframe loading="lazy" width="180" height="120" title="Japanese greeting"
+    src="data:text/html;charset=utf-8,%3Cbody style='text-align:center;font:18px sans-serif;color:%23254888;padding-top:26px'%3Eこんにちは%3Cbr%3EHello%3C/body%3E"></iframe>
+</div></div><output id="clock" aria-live="polite"></output></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy loading code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="value">"media"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">loading</span>=<span class="value">"lazy"</span> <span class="attr">width</span>=<span class="value">"180"</span> <span class="attr">height</span>=<span class="value">"120"</span> <span class="attr">alt</span>=<span class="value">"Flag of Japan"</span>
+    <span class="attr">src</span>=<span class="value">"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 120'%3E%3Ccircle cx='90' cy='60' r='36' fill='%23bc002d'/%3E%3C/svg%3E"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;iframe</span> <span class="attr">loading</span>=<span class="value">"lazy"</span> <span class="attr">width</span>=<span class="value">"180"</span> <span class="attr">height</span>=<span class="value">"120"</span> <span class="attr">title</span>=<span class="value">"Japanese greeting"</span>
+    <span class="attr">src</span>=<span class="value">"data:text/html;charset=utf-8,%3Cbody style='text-align:center;font:18px sans-serif;color:%23254888;padding-top:26px'%3Eこんにちは%3Cbr%3EHello%3C/body%3E"</span><span class="tag">&gt;</span><span class="tag">&lt;/iframe</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-lazy">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Image · Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>75</strong><time datetime="2020">2020</time></td><td><strong>15.4</strong><time datetime="2022">2022</time></td><td><strong>64</strong><time datetime="2019">2019</time></td></tr></table><table><caption>Image · Mobile</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>15.4</strong><time datetime="2022">2022</time></td><td><strong>12.0</strong><time datetime="2020">2020</time></td></tr></table></div>
+<div class="tables"><table><caption>Iframe · Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>121</strong><time datetime="2023">2023</time></td><td><strong>16.4</strong><time datetime="2023">2023</time></td><td><strong>64</strong><time datetime="2019">2019</time></td></tr></table><table><caption>Iframe · Mobile</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>121</strong><time datetime="2023">2023</time></td><td><strong>16.4</strong><time datetime="2023">2023</time></td><td><strong>12.0</strong><time datetime="2020">2020</time></td></tr></table></div>
+  <p class="note">The image and frame are embedded for offline use. A browser can load either one before it enters view. The times show when each load event fired.</p>
+ </div>
+</section>
+
+<section id="inputmode" aria-labelledby="inputmode-title" tabindex="-1">
+ <div class="section-title"><span class="number">06</span><h2 id="inputmode-title">inputmode</h2></div>
+ <p class="desc">Tap each field on a phone to compare the keyboards. Enter <strong>0042</strong> in the first field to check that the leading zeros stay in place.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset inputmode example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><label>Locker number
+  <input type="text" inputmode="numeric" placeholder="0042">
+</label>
+<label>Budget in USD
+  <input type="text" inputmode="decimal" placeholder="49.99">
+</label>
+<label>Contact email
+  <input type="text" inputmode="email" placeholder="you@example.com">
+</label></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy inputmode code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;label</span><span class="tag">&gt;</span>Locker number
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">inputmode</span>=<span class="value">"numeric"</span> <span class="attr">placeholder</span>=<span class="value">"0042"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span><span class="tag">&gt;</span>Budget in USD
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">inputmode</span>=<span class="value">"decimal"</span> <span class="attr">placeholder</span>=<span class="value">"49.99"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span><span class="tag">&gt;</span>Contact email
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">inputmode</span>=<span class="value">"email"</span> <span class="attr">placeholder</span>=<span class="value">"you@example.com"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/label</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-inputmode">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>66</strong><time datetime="2018">2018</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>95</strong><time datetime="2021">2021</time></td><td><strong>12.1</strong><time datetime="2019">2019</time></td><td><strong>53</strong><time datetime="2018">2018</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>66</strong><time datetime="2018">2018</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>12.2</strong><time datetime="2019">2019</time></td><td><strong>9.0</strong><time datetime="2018">2018</time></td></tr></table></div>
+  <p class="note">Keyboard layouts depend on your device. Input mode alone does not validate the value.</p>
+ </div>
+</section>
+
+<section id="enterkeyhint" aria-labelledby="enterkeyhint-title" tabindex="-1">
+ <div class="section-title"><span class="number">07</span><h2 id="enterkeyhint-title">enterkeyhint</h2></div>
+ <p class="desc">Focus each field on a phone and compare the action key. Press Enter in the first field to move to search, then search for a city.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset enterkeyhint example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><label>Starting city
+  <input enterkeyhint="next" placeholder="Tokyo"
+    onkeydown="if (event.key === 'Enter') document.getElementById('route').focus()">
+</label>
+<form onsubmit="event.preventDefault(); this.querySelector('output').textContent =
+  ['Kobe','Kyoto','Osaka','Tokyo'].filter(city =>
+    city.toLowerCase().includes(this.elements.route.value.trim().toLowerCase())
+  ).join(', ') || 'No matching cities'">
+  <label>Find a destination
+    <input id="route" name="route" type="search" enterkeyhint="search" placeholder="Try Ky">
+  </label>
+  <button type="submit">Search</button>
+  <output aria-live="polite"></output>
+</form></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy enterkeyhint code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;label</span><span class="tag">&gt;</span>Starting city
+  <span class="tag">&lt;input</span> <span class="attr">enterkeyhint</span>=<span class="value">"next"</span> <span class="attr">placeholder</span>=<span class="value">"Tokyo"</span>
+    <span class="attr">onkeydown</span>=<span class="value">"if (event.key === 'Enter') document.getElementById('route').focus()"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+<span class="tag">&lt;form</span> <span class="attr">onsubmit</span>=<span class="value">"event.preventDefault(); this.querySelector('output').textContent =
+  ['Kobe','Kyoto','Osaka','Tokyo'].filter(city =&gt;
+    city.toLowerCase().includes(this.elements.route.value.trim().toLowerCase())
+  ).join(', ') || 'No matching cities'"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label</span><span class="tag">&gt;</span>Find a destination
+    <span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="value">"route"</span> <span class="attr">name</span>=<span class="value">"route"</span> <span class="attr">type</span>=<span class="value">"search"</span> <span class="attr">enterkeyhint</span>=<span class="value">"search"</span> <span class="attr">placeholder</span>=<span class="value">"Try Ky"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="value">"submit"</span><span class="tag">&gt;</span>Search<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;output</span> <span class="attr">aria-live</span>=<span class="value">"polite"</span><span class="tag">&gt;</span><span class="tag">&lt;/output</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/form</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-enterkeyhint">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>94</strong><time datetime="2021">2021</time></td><td><strong>13.1</strong><time datetime="2020">2020</time></td><td><strong>66</strong><time datetime="2020">2020</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>77</strong><time datetime="2019">2019</time></td><td><strong>94</strong><time datetime="2021">2021</time></td><td><strong>13.4</strong><time datetime="2020">2020</time></td><td><strong>12.0</strong><time datetime="2020">2020</time></td></tr></table></div>
+  <p class="note">The attribute hints at the label on a virtual key. The event handlers implement the actions.</p>
+ </div>
+</section>
+
+<section id="contenteditable" aria-labelledby="contenteditable-title" tabindex="-1">
+ <div class="section-title"><span class="number">08</span><h2 id="contenteditable-title">contenteditable=<wbr>"plaintext-only"</h2></div>
+ <p class="desc">Copy the formatted line and paste it into the editable title. The text stays, but the color and bold styling disappear.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset contenteditable example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><p><strong style="color: #e25b2a">Autumn</strong> in <em>Kyoto</em></p>
+<div contenteditable="plaintext-only" role="textbox" aria-label="Trip title">My trip to Japan</div></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy contenteditable code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;p</span><span class="tag">&gt;</span><span class="tag">&lt;strong</span> <span class="attr">style</span>=<span class="value">"color: #e25b2a"</span><span class="tag">&gt;</span>Autumn<span class="tag">&lt;/strong</span><span class="tag">&gt;</span> in <span class="tag">&lt;em</span><span class="tag">&gt;</span>Kyoto<span class="tag">&lt;/em</span><span class="tag">&gt;</span><span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">contenteditable</span>=<span class="value">"plaintext-only"</span> <span class="attr">role</span>=<span class="value">"textbox"</span> <span class="attr">aria-label</span>=<span class="value">"Trip title"</span><span class="tag">&gt;</span>My trip to Japan<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-contenteditable">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>51</strong><time datetime="2016">2016</time></td><td><strong>12</strong><time datetime="2015">2015</time></td><td><strong>136</strong><time datetime="2025">2025</time></td><td><strong>5</strong><time datetime="2010">2010</time></td><td><strong>38</strong><time datetime="2016">2016</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>51</strong><time datetime="2016">2016</time></td><td><strong>136</strong><time datetime="2025">2025</time></td><td><strong>4.2</strong><time datetime="2010">2010</time></td><td><strong>5.0</strong><time datetime="2016">2016</time></td></tr></table></div>
+
+ </div>
+</section>
+
+<section id="capture" aria-labelledby="capture-title" tabindex="-1">
+ <div class="section-title"><span class="number">09</span><h2 id="capture-title">capture</h2></div>
+ <p class="desc">Use a phone to take a photo with the rear camera. On desktop, choose an image to preview it here. The file stays on your device.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset capture example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><label>Travel photo
+  <input type="file" accept="image/*" capture="environment"
+    onchange="const preview = document.getElementById('photo');
+      if (preview.src) window.URL.revokeObjectURL(preview.src);
+      preview.hidden = !this.files.length;
+      if (this.files.length) preview.src = window.URL.createObjectURL(this.files[0])">
+</label>
+<img id="photo" hidden alt="Selected travel photo" width="240"></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy capture code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;label</span><span class="tag">&gt;</span>Travel photo
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"file"</span> <span class="attr">accept</span>=<span class="value">"image/*"</span> <span class="attr">capture</span>=<span class="value">"environment"</span>
+    <span class="attr">onchange</span>=<span class="value">"const preview = document.getElementById('photo');
+      if (preview.src) window.URL.revokeObjectURL(preview.src);
+      preview.hidden = !this.files.length;
+      if (this.files.length) preview.src = window.URL.createObjectURL(this.files[0])"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/label</span><span class="tag">&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">id</span>=<span class="value">"photo"</span> <span class="attr">hidden</span> <span class="attr">alt</span>=<span class="value">"Selected travel photo"</span> <span class="attr">width</span>=<span class="value">"240"</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-capture">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td><td aria-label="Unsupported">—</td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>25</strong><time datetime="2013">2013</time></td><td><strong>79</strong><time datetime="2020">2020</time></td><td><strong>10</strong><time datetime="2016">2016</time></td><td><strong>1.5</strong><time datetime="2013">2013</time></td></tr></table></div>
+  <p class="note">— Desktop browsers offer a file picker. Mobile devices decide whether to open a camera or show a choice.</p>
+ </div>
+</section>
+
+<section id="download" aria-labelledby="download-title" tabindex="-1">
+ <div class="section-title"><span class="number">10</span><h2 id="download-title">download</h2></div>
+ <p class="desc">Save a small text file. The download attribute suggests the filename <strong>japan-packing-list.txt</strong>.</p>
+ <div class="live">
+  <div class="row"><span class="status">Live example</span><button class="reset action" aria-label="Reset download example"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
+  <div class="stage"><div class="sample"><a download="japan-packing-list.txt"
+   href="data:text/plain;charset=utf-8,Japan%20packing%20list%0A%0A-%20Passport%0A-%20Rail%20pass%0A-%20Warm%20layer%0A-%20Camera%0A">
+  Download packing list
+</a></div></div>
+  <span class="copy-status" role="status"></span>
+ </div>
+ <div class="source">
+  <div class="row"><span class="language"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> HTML</span><button class="copy" aria-label="Copy download code"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy code</span></button></div>
+  <pre><code><span class="tag">&lt;a</span> <span class="attr">download</span>=<span class="value">"japan-packing-list.txt"</span>
+   <span class="attr">href</span>=<span class="value">"data:text/plain;charset=utf-8,Japan%20packing%20list%0A%0A-%20Passport%0A-%20Rail%20pass%0A-%20Warm%20layer%0A-%20Camera%0A"</span><span class="tag">&gt;</span>
+  Download packing list
+<span class="tag">&lt;/a</span><span class="tag">&gt;</span></code></pre>
+ </div>
+ <div class="support" id="support-download">
+  <div class="row"><h3>Browser support</h3><span class="hint">First supported version &amp; release year</span></div>
+  <div class="tables"><table><caption>Desktop</caption><thead><tr><th scope="col">Chrome</th><th scope="col">Edge</th><th scope="col">Firefox</th><th scope="col">Safari</th><th scope="col">Opera</th></tr></thead>
+<tr><td><strong>14</strong><time datetime="2011">2011</time></td><td><strong>18</strong><time datetime="2018">2018</time></td><td><strong>20</strong><time datetime="2013">2013</time></td><td><strong>10.1</strong><time datetime="2017">2017</time></td><td><strong>15</strong><time datetime="2013">2013</time></td></tr></table><table><caption>Mobile · Android and iOS</caption><thead><tr><th scope="col">Chrome<br>Android</th><th scope="col">Firefox<br>Android</th><th scope="col">Safari<br>iOS</th><th scope="col">Samsung<br>Internet</th></tr></thead>
+<tr><td><strong>18</strong><time datetime="2012">2012</time></td><td><strong>20</strong><time datetime="2013">2013</time></td><td><strong>13</strong><time datetime="2019">2019</time></td><td><strong>1.0</strong><time datetime="2013">2013</time></td></tr></table></div>
+  <p class="note">For hosted files, use a same-origin URL. Firefox for Android honors custom filenames for data and blob URLs.</p>
+ </div>
+</section>
+  </main>
+ </div>
+ <footer><p>Examples adapted from <a href="https://medium.com/@kaklotarrahul79/10-html-attributes-youve-never-used-that-replace-javascript-e52d3659d83e">Rahul Kaklotar’s article</a>. Versions and release years from <a href="https://github.com/mdn/browser-compat-data/releases/tag/v8.1.13">MDN Browser Compatibility Data 8.1.13</a>.</p><a href="#top">Back to top ↑</a></footer>
+</div>
+<script>
+const sections = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('.nav-link')];
+const jump = document.querySelector('#jump');
+const theme = document.querySelector('#theme');
+
+theme.onclick = () => {
+  const dark = document.documentElement.toggleAttribute('data-dark');
+  theme.setAttribute('aria-pressed', String(dark));
+};
+
+jump.onchange = () => {
+  const target = document.getElementById(jump.value);
+  location.hash = jump.value;
+  target.scrollIntoView();
+  target.focus({preventScroll:true});
+};
+let current = -1;
+function trackScroll() {
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
+  let i = 0;
+  while (i < sections.length - 1 && sections[i+1].getBoundingClientRect().top < window.innerHeight * 0.32) i++;
+  if (atEnd) i = sections.length - 1;
+  if (current === i) return;
+  if (current >= 0) links[current].removeAttribute('aria-current');
+  links[i].setAttribute('aria-current','location');
+  jump.value = sections[i].id;
+  current = i;
+  const nav = links[i].closest('aside');
+  const top = links[i].offsetTop;
+  if (top < nav.scrollTop || top + links[i].offsetHeight > nav.scrollTop + nav.clientHeight)
+    nav.scrollTop = Math.max(0, top - nav.clientHeight / 2);
+}
+addEventListener('scroll',trackScroll,{passive:true});
+addEventListener('resize',trackScroll);
+trackScroll();
+
+async function copyCode(code) {
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    return true;
+  } catch {
+    const selection = getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+      if (document.execCommand('copy')) {
+        selection.removeAllRanges();
+        return true;
+      }
+    } catch {}
+    return false;
+  }
+}
+for (const section of sections) {
+  const sample = section.querySelector('.sample');
+  const code = section.querySelector('pre code');
+  const copy = section.querySelector('.copy');
+  let timer;
+  copy.onclick = async () => {
+    const ok = await copyCode(code);
+    const label = copy.querySelector('span');
+    label.textContent = ok ? 'Copied!' : 'Selected · press Ctrl/Cmd+C';
+    clearTimeout(timer);
+    timer = setTimeout(() => label.textContent = 'Copy code',3000);
+  };
+  section.querySelector('.reset').onclick = () => {
+    const preview = sample.querySelector('#photo');
+    if (preview?.src) URL.revokeObjectURL(preview.src);
+    if (location.hash === '#answer' && section.id === 'hidden')
+      history.replaceState(null, '', '#hidden');
+    if (section.id === 'lazy') restartClock();
+    sample.innerHTML = code.textContent;
+    if (section.id === 'lazy') markVisible();
+    const status=section.querySelector('.copy-status');
+    status.textContent = 'Example reset';
+    setTimeout(()=>status.textContent='',1200);
+  };
+}
+
+// Timing is observational. Only the browser decides when to load the two resources.
+const mediaClock=document.getElementById('clock');
+window.clockReady=true;
+function paintClock(){
+  mediaClock.textContent = ['Image','Frame','In view'].map(key =>
+    key+' '+(times[key] === undefined ? 'pending' : times[key]+' s')).join('   ·   ');
+}
+function markVisible(){
+  if(times['In view']===undefined) times['In view']=elapsed();
+  paintClock();
+}
+function restartClock(){
+  started=performance.now();
+  times={};
+  paintClock();
+}
+paintClock();
+const observer=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)) markVisible();
+});
+observer.observe(document.querySelector('#lazy .sample'));
+
+
+</script>
+</body>
+</html>
